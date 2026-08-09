@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+@import "tailwindcss";
+
+:root {
+  font-family: "DM Sans", Arial, sans-serif;
+  color: #17211e;
+  background: #f1eee5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+a,
+input,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+summary {
+  outline-offset: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #b9ff55;
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-mono {
+  font-family: "DM Mono", monospace;
+}
+
+.terrain-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 82px 82px;
+  mask-image: linear-gradient(to bottom, transparent 5%, black 50%, transparent 100%);
+}
+
+.atlas-grid {
+  background-color: #111f1a;
+  background-image:
+    radial-gradient(circle at center, transparent 0 24%, rgba(185, 255, 85, 0.035) 24.2% 24.5%, transparent 24.8% 100%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+.world-lines {
+  color: rgba(215, 229, 213, 0.42);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.nav-link {
+  position: relative;
+  transition: color 180ms ease;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: #b9ff55;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.nav-link:hover {
+  color: white;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.icon-button {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.75);
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.icon-button:hover {
+  border-color: #b9ff55;
+  color: #b9ff55;
+  background: rgba(185, 255, 85, 0.06);
+}
+
+.primary-button,
+.secondary-button,
+.dark-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #b9ff55;
+  background: #b9ff55;
+  color: #10231d;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.primary-button:hover {
+  background: transparent;
+  color: #b9ff55;
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  border-color: #17211e;
+  background: #17211e;
+  color: white;
+}
+
+.secondary-button:hover {
+  background: transparent;
+  color: #17211e;
+  transform: translateY(-2px);
+}
+
+.dark-button {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.dark-button:hover {
+  border-color: white;
+  color: white;
+}
+
+.citation {
+  display: inline-grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  place-items: center;
+  margin-left: 0.1rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: #31544b;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: super;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.citation:hover {
+  background: #31544b;
+  color: white;
+}
+
+.filter-button,
+.dark-filter {
+  min-height: 36px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(23, 33, 30, 0.22);
+  color: #596660;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: all 160ms ease;
+}
+
+.filter-button:hover,
+.filter-button-active {
+  border-color: #17211e;
+  background: #17211e;
+  color: white;
+}
+
+.dark-filter {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.dark-filter:hover,
+.dark-filter-active {
+  border-color: #b9ff55;
+  background: #b9ff55;
+  color: #10231d;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .terrain-grid {
+    background-size: 52px 52px;
+  }
+
+  .atlas-grid {
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+  }
+}
+
+@media print {
+  header,
+  .primary-button,
+  .secondary-button,
+  .dark-button,
+  button,
+  footer {
+    display: none !important;
+  }
+
+  section {
+    break-inside: avoid;
+  }
+
+  body,
+  #root {
+    background: white !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
